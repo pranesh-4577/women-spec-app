@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Women Cancer Patient Monitoring System</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="nav-brand" data-i18n="nav.brand">🎗️ WomenCare</div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" data-i18n="nav.home">Home</a></li>
+      <li><a href="#about" data-i18n="nav.about">About</a></li>
+      <li><a href="#monitoring" data-i18n="nav.monitoring">Monitoring</a></li>
+      <li><a href="#services" data-i18n="nav.services">Services</a></li>
+      <li><a href="#statistics" data-i18n="nav.statistics">Statistics</a></li>
+      <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+    </ul>
+    <div class="nav-controls">
+      <select id="langSelect" aria-label="Language">
+        <option value="en">English</option>
+        <option value="ta">தமிழ்</option>
+        <option value="hi">हिंदी</option>
+      </select>
+      <button id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+      <button id="accessToggle" aria-label="Toggle large text">A+</button>
+    </div>
+  </nav>
+
+  <!-- HOME -->
+  <section id="home">
+    <div class="hero-content">
+      <h1 data-i18n="home.title">Women Cancer Patient Monitoring System</h1>
+      <p data-i18n="home.intro">A compassionate platform for monitoring, awareness, and support for women battling cancer. Track health metrics, access resources, and stay connected with your care team.</p>
+      <div class="hero-buttons">
+        <button class="btn-primary" onclick="scrollToSection('monitoring')" data-i18n="home.btn1">Start Monitoring</button>
+        <button class="btn-secondary" onclick="scrollToSection('monitoring')" data-i18n="home.btn2">View Dashboard</button>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="hero-img-placeholder" aria-label="Healthcare illustration">
+        <div class="hero-icon">🎗️</div>
+        <div class="hero-circles">
+          <div class="circle c1"></div>
+          <div class="circle c2"></div>
+          <div class="circle c3"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2 class="section-title animate-on-scroll" data-i18n="about.title">About Women's Cancer</h2>
+    <p class="section-subtitle animate-on-scroll" data-i18n="about.subtitle">Cancer affects millions of women worldwide. Understanding the types and importance of early detection can save lives.</p>
+    <div class="cancer-cards">
+      <div class="cancer-card animate-on-scroll">
+        <div class="cancer-icon">🎀</div>
+        <h3 data-i18n="about.breast.title">Breast Cancer</h3>
+        <p data-i18n="about.breast.desc">The most common cancer among women globally. It forms in the cells of the breasts and can spread to other parts of the body if not detected early.</p>
+        <div class="early-detection">
+          <strong data-i18n="about.early">Early Detection:</strong>
+          <span data-i18n="about.breast.early"> Monthly self-exams, annual mammograms after age 40, and clinical breast exams significantly improve survival rates.</span>
+        </div>
+      </div>
+      <div class="cancer-card animate-on-scroll">
+        <div class="cancer-icon">💜</div>
+        <h3 data-i18n="about.cervical.title">Cervical Cancer</h3>
+        <p data-i18n="about.cervical.desc">Caused primarily by the human papillomavirus (HPV), cervical cancer develops in the cells of the cervix. It is highly preventable with vaccination and screening.</p>
+        <div class="early-detection">
+          <strong data-i18n="about.early">Early Detection:</strong>
+          <span data-i18n="about.cervical.early"> Regular Pap smears and HPV tests every 3–5 years starting at age 21 are the most effective screening methods.</span>
+        </div>
+      </div>
+      <div class="cancer-card animate-on-scroll">
+        <div class="cancer-icon">🫁</div>
+        <h3 data-i18n="about.lung.title">Lung Cancer</h3>
+        <p data-i18n="about.lung.desc">Lung cancer is the leading cause of cancer death in women. Smoking is the primary risk factor, but non-smokers can also develop it due to radon, pollution, or genetics.</p>
+        <div class="early-detection">
+          <strong data-i18n="about.early">Early Detection:</strong>
+          <span data-i18n="about.lung.early"> Annual low-dose CT scans are recommended for high-risk individuals aged 50–80 with a significant smoking history.</span>
+        </div>
+      </div>
+      <div class="cancer-card animate-on-scroll">
+        <div class="cancer-icon">🌸</div>
+        <h3 data-i18n="about.ovarian.title">Ovarian Cancer</h3>
+        <p data-i18n="about.ovarian.desc">Often called the "silent killer," ovarian cancer symptoms are subtle and easily overlooked. It originates in the ovaries and can spread rapidly if undetected.</p>
+        <div class="early-detection">
+          <strong data-i18n="about.early">Early Detection:</strong>
+          <span data-i18n="about.ovarian.early"> Transvaginal ultrasound and CA-125 blood tests, combined with awareness of symptoms like bloating and pelvic pain, aid early diagnosis.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MONITORING DASHBOARD -->
+  <section id="monitoring">
+    <h2 class="section-title animate-on-scroll" data-i18n="monitoring.title">Patient Monitoring Dashboard</h2>
+    <div class="dashboard-grid">
+
+      <!-- Patient Details -->
+      <div class="dashboard-card patient-card animate-on-scroll">
+        <h3 data-i18n="monitoring.patient">Patient Details</h3>
+        <div class="patient-avatar">👩‍⚕️</div>
+        <div class="patient-info">
+          <div class="info-row"><span class="label" data-i18n="monitoring.name">Name</span><span id="p-name" class="value"></span></div>
+          <div class="info-row"><span class="label" data-i18n="monitoring.age">Age</span><span id="p-age" class="value"></span></div>
+          <div class="info-row"><span class="label" data-i18n="monitoring.cancer">Cancer Type</span><span id="p-cancer" class="value"></span></div>
+          <div class="info-row"><span class="label" data-i18n="monitoring.stage">Stage</span><span id="p-stage" class="value stage-badge"></span></div>
+          <div class="info-row"><span class="label" data-i18n="monitoring.doctor">Doctor</span><span id="p-doctor" class="value"></span></div>
+        </div>
+      </div>
+
+      <!-- Health Metrics -->
+      <div class="dashboard-card metrics-card animate-on-scroll">
+        <h3 data-i18n="monitoring.metrics">Health Metrics</h3>
+        <div class="metrics-grid">
+          <div class="metric-item">
+            <div class="metric-icon">❤️</div>
+            <div class="metric-value" id="m-heart"></div>
+            <div class="metric-label" data-i18n="monitoring.heartRate">Heart Rate</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-icon">🩺</div>
+            <div class="metric-value" id="m-bp"></div>
+            <div class="metric-label" data-i18n="monitoring.bp">Blood Pressure</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-icon">💨</div>
+            <div class="metric-value" id="m-spo2"></div>
+            <div class="metric-label" data-i18n="monitoring.spo2">SpO2</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-icon">🌡️</div>
+            <div class="metric-value" id="m-temp"></div>
+            <div class="metric-label" data-i18n="monitoring.temp">Temperature</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart -->
+      <div class="dashboard-card chart-card animate-on-scroll">
+        <h3 data-i18n="monitoring.trends">Health Trends (7-Day)</h3>
+        <canvas id="healthChart"></canvas>
+      </div>
+
+      <!-- Treatment Tracker -->
+      <div class="dashboard-card treatment-card animate-on-scroll">
+        <h3 data-i18n="monitoring.treatment">Treatment Tracker</h3>
+        <ul id="treatmentList" class="treatment-list"></ul>
+      </div>
+
+      <!-- Appointment Tracker -->
+      <div class="dashboard-card appointment-card animate-on-scroll">
+        <h3 data-i18n="monitoring.appointments">Upcoming Appointments</h3>
+        <table id="appointmentTable">
+          <thead>
+            <tr>
+              <th data-i18n="monitoring.date">Date</th>
+              <th data-i18n="monitoring.time">Time</th>
+              <th data-i18n="monitoring.doctor">Doctor</th>
+              <th data-i18n="monitoring.purpose">Purpose</th>
+            </tr>
+          </thead>
+          <tbody id="appointmentBody"></tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <h2 class="section-title animate-on-scroll" data-i18n="services.title">Our Services</h2>
+    <div class="services-grid">
+
+      <!-- Appointment Booking -->
+      <div class="service-card animate-on-scroll">
+        <h3 data-i18n="services.book">Book an Appointment</h3>
+        <form id="appointmentForm" novalidate>
+          <div class="form-group">
+            <label for="appt-name" data-i18n="services.patientName">Patient Name</label>
+            <input type="text" id="appt-name" placeholder="Enter your name" />
+            <span class="error" id="err-appt-name"></span>
+          </div>
+          <div class="form-group">
+            <label for="appt-phone" data-i18n="services.phone">Contact Number</label>
+            <input type="tel" id="appt-phone" placeholder="+91 XXXXX XXXXX" />
+            <span class="error" id="err-appt-phone"></span>
+          </div>
+          <div class="form-group">
+            <label for="appt-date" data-i18n="services.date">Preferred Date</label>
+            <input type="date" id="appt-date" />
+            <span class="error" id="err-appt-date"></span>
+          </div>
+          <div class="form-group">
+            <label for="appt-doctor" data-i18n="services.selectDoctor">Select Doctor</label>
+            <select id="appt-doctor">
+              <option value="">-- Select --</option>
+              <option value="Dr. Meena">Dr. Meena (Oncology)</option>
+              <option value="Dr. Rao">Dr. Rao (Radiology)</option>
+              <option value="Dr. Priya">Dr. Priya (Gynecology)</option>
+            </select>
+            <span class="error" id="err-appt-doctor"></span>
+          </div>
+          <button type="submit" class="btn-primary" data-i18n="services.bookBtn">Book Appointment</button>
+          <div class="form-success" id="appt-success"></div>
+        </form>
+      </div>
+
+      <!-- Educational Resources -->
+      <div class="service-card animate-on-scroll">
+        <h3 data-i18n="services.edu">Educational Resources</h3>
+        <div class="resource-list">
+          <a href="#" class="resource-item">📖 <span data-i18n="services.edu1">Understanding Breast Cancer Stages</span></a>
+          <a href="#" class="resource-item">🎥 <span data-i18n="services.edu2">Early Detection Video Guide</span></a>
+          <a href="#" class="resource-item">📋 <span data-i18n="services.edu3">Nutrition During Chemotherapy</span></a>
+          <a href="#" class="resource-item">💊 <span data-i18n="services.edu4">Managing Treatment Side Effects</span></a>
+          <a href="#" class="resource-item">🧘 <span data-i18n="services.edu5">Mental Wellness for Cancer Patients</span></a>
+        </div>
+      </div>
+
+      <!-- Support Group -->
+      <div class="service-card animate-on-scroll">
+        <h3 data-i18n="services.support">Support Groups</h3>
+        <p data-i18n="services.supportDesc">You are not alone. Join our community of survivors and fighters who share strength, hope, and guidance.</p>
+        <div class="support-groups">
+          <div class="support-item">🌸 <strong data-i18n="services.sg1">Breast Cancer Warriors</strong> — Weekly online meetups</div>
+          <div class="support-item">💜 <strong data-i18n="services.sg2">Survivors Circle</strong> — Monthly in-person sessions</div>
+          <div class="support-item">🤝 <strong data-i18n="services.sg3">Caregiver Connect</strong> — Support for families</div>
+        </div>
+        <button class="btn-secondary" data-i18n="services.joinBtn">Join a Group</button>
+      </div>
+
+      <!-- Chat Help -->
+      <div class="service-card chat-card animate-on-scroll">
+        <h3 data-i18n="services.chat">Need Help?</h3>
+        <p data-i18n="services.chatDesc">Our care team is available 24/7 to answer your questions and provide guidance.</p>
+        <button class="btn-chat" id="chatBtn" data-i18n="services.chatBtn">💬 Start Chat</button>
+        <div class="chat-widget" id="chatWidget">
+          <div class="chat-header">
+            <span data-i18n="services.chatTitle">WomenCare Support</span>
+            <button onclick="document.getElementById('chatWidget').classList.remove('open')">✕</button>
+          </div>
+          <div class="chat-messages">
+            <div class="chat-msg bot">👋 Hello! How can I help you today?</div>
+          </div>
+          <div class="chat-input-row">
+            <input type="text" id="chatInput" placeholder="Type a message..." />
+            <button onclick="sendChat()" data-i18n="services.send">Send</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- STATISTICS -->
+  <section id="statistics">
+    <h2 class="section-title animate-on-scroll" data-i18n="stats.title">Cancer Statistics</h2>
+    <p class="section-subtitle animate-on-scroll" data-i18n="stats.subtitle">Understanding the scale helps us act with urgency and compassion.</p>
+    <div class="stats-grid">
+      <div class="stat-card animate-on-scroll">
+        <div class="stat-icon">🎀</div>
+        <div class="stat-number">2.3M</div>
+        <div class="stat-label" data-i18n="stats.s1">New breast cancer cases diagnosed globally each year — making it the most common cancer among women.</div>
+      </div>
+      <div class="stat-card animate-on-scroll">
+        <div class="stat-icon">✅</div>
+        <div class="stat-number">99%</div>
+        <div class="stat-label" data-i18n="stats.s2">5-year survival rate for breast cancer when detected at Stage I — early detection truly saves lives.</div>
+      </div>
+      <div class="stat-card animate-on-scroll">
+        <div class="stat-icon">🌍</div>
+        <div class="stat-number">10M+</div>
+        <div class="stat-label" data-i18n="stats.s3">Women living with cancer globally. Awareness, screening, and support can change these numbers.</div>
+      </div>
+      <div class="stat-card animate-on-scroll">
+        <div class="stat-icon">🔬</div>
+        <div class="stat-number">604K</div>
+        <div class="stat-label" data-i18n="stats.s4">Cervical cancer cases annually — almost entirely preventable with HPV vaccination and regular screening.</div>
+      </div>
+      <div class="stat-card animate-on-scroll">
+        <div class="stat-icon">💪</div>
+        <div class="stat-number">3.8M</div>
+        <div class="stat-label" data-i18n="stats.s5">Breast cancer survivors in the US alone — a testament to the power of early detection and modern treatment.</div>
+      </div>
+      <div class="stat-card animate-on-scroll">
+        <div class="stat-icon">📅</div>
+        <div class="stat-number">40%</div>
+        <div class="stat-label" data-i18n="stats.s6">Of cancer deaths could be prevented through early screening, lifestyle changes, and timely treatment.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <h2 class="section-title animate-on-scroll" data-i18n="faq.title">Frequently Asked Questions</h2>
+    <div class="faq-container">
+
+      <div class="faq-category animate-on-scroll">
+        <h3 data-i18n="faq.symptoms">🩺 Symptoms</h3>
+        <div class="faq-item">
+          <button class="faq-question" data-i18n="faq.s1q">What are the early signs of breast cancer?</button>
+          <div class="faq-answer"><p data-i18n="faq.s1a">Early signs include a lump in the breast or underarm, changes in breast size or shape, nipple discharge, skin dimpling, or redness. Many early-stage cancers have no symptoms, which is why regular screening is vital.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" data-i18n="faq.s2q">What symptoms should prompt an immediate doctor visit?</button>
+          <div class="faq-answer"><p data-i18n="faq.s2a">Unexplained weight loss, persistent fatigue, unusual bleeding, a lump that grows quickly, or pain that doesn't go away should all prompt an immediate medical consultation.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" data-i18n="faq.s3q">Are ovarian cancer symptoms easy to recognize?</button>
+          <div class="faq-answer"><p data-i18n="faq.s3a">Ovarian cancer symptoms are often subtle — bloating, pelvic pain, feeling full quickly, and frequent urination. Because these mimic common conditions, it's often diagnosed late. Persistent symptoms lasting more than 2 weeks warrant a doctor visit.</p></div>
+        </div>
+      </div>
+
+      <div class="faq-category animate-on-scroll">
+        <h3 data-i18n="faq.prevention">🛡️ Prevention</h3>
+        <div class="faq-item">
+          <button class="faq-question" data-i18n="faq.p1q">Can lifestyle changes reduce cancer risk?</button>
+          <div class="faq-answer"><p data-i18n="faq.p1a">Yes. Maintaining a healthy weight, exercising regularly, limiting alcohol, avoiding smoking, eating a balanced diet rich in fruits and vegetables, and breastfeeding (if possible) can all reduce cancer risk.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" data-i18n="faq.p2q">Does the HPV vaccine prevent cervical cancer?</button>
+          <div class="faq-answer"><p data-i18n="faq.p2a">Yes. The HPV vaccine is highly effective at preventing the strains of HPV that cause most cervical cancers. It is recommended for girls and boys aged 9–12, and can be given up to age 26 (or 45 in some cases).</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" data-i18n="faq.p3q">Is there a genetic test for cancer risk?</button>
+          <div class="faq-answer"><p data-i18n="faq.p3a">Yes. BRCA1 and BRCA2 gene tests can identify elevated risk for breast and ovarian cancer. If you have a family history of these cancers, speak with a genetic counselor about testing options.</p></div>
+        </div>
+      </div>
+
+      <div class="faq-category animate-on-scroll">
+        <h3 data-i18n="faq.screening">🔬 Screening</h3>
+        <div class="faq-item">
+          <button class="faq-question" data-i18n="faq.sc1q">When should I start getting mammograms?</button>
+          <div class="faq-answer"><p data-i18n="faq.sc1a">Most guidelines recommend annual mammograms starting at age 40–45 for average-risk women. Women with a family history or genetic risk factors may need to start earlier. Consult your doctor for a personalized plan.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" data-i18n="faq.sc2q">How often should I get a Pap smear?</button>
+          <div class="faq-answer"><p data-i18n="faq.sc2a">Women aged 21–65 should get a Pap smear every 3 years, or every 5 years if combined with an HPV test. After age 65, screening may no longer be needed if previous results were normal.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" data-i18n="faq.sc3q">Are screening tests painful?</button>
+          <div class="faq-answer"><p data-i18n="faq.sc3a">Most screening tests cause minimal discomfort. Mammograms involve brief pressure, Pap smears may cause mild cramping, and blood tests are quick. Any temporary discomfort is far outweighed by the life-saving benefits of early detection.</p></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2 class="section-title animate-on-scroll" data-i18n="contact.title">Contact Us</h2>
+    <div class="contact-grid">
+
+      <div class="contact-form-card animate-on-scroll">
+        <h3 data-i18n="contact.sendMsg">Send a Message</h3>
+        <form id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="c-name" data-i18n="contact.name">Name</label>
+            <input type="text" id="c-name" placeholder="Your full name" />
+            <span class="error" id="err-c-name"></span>
+          </div>
+          <div class="form-group">
+            <label for="c-email" data-i18n="contact.email">Email</label>
+            <input type="email" id="c-email" placeholder="your@email.com" />
+            <span class="error" id="err-c-email"></span>
+          </div>
+          <div class="form-group">
+            <label for="c-message" data-i18n="contact.message">Message</label>
+            <textarea id="c-message" rows="4" placeholder="How can we help you?"></textarea>
+            <span class="error" id="err-c-message"></span>
+          </div>
+          <button type="submit" class="btn-primary" data-i18n="contact.sendBtn">Send Message</button>
+          <div class="form-success" id="contact-success"></div>
+        </form>
+      </div>
+
+      <div class="helpline-card animate-on-scroll">
+        <h3 data-i18n="contact.helpline">Helpline</h3>
+        <div class="helpline-item">
+          <div class="helpline-icon">📞</div>
+          <div>
+            <div class="helpline-label" data-i18n="contact.toll">Toll-Free Helpline</div>
+            <div class="helpline-value">1800-XXX-XXXX</div>
+          </div>
+        </div>
+        <div class="helpline-item">
+          <div class="helpline-icon">📧</div>
+          <div>
+            <div class="helpline-label" data-i18n="contact.emailLabel">Email Support</div>
+            <div class="helpline-value">support@womencare.org</div>
+          </div>
+        </div>
+        <div class="helpline-item">
+          <div class="helpline-icon">🕐</div>
+          <div>
+            <div class="helpline-label" data-i18n="contact.hours">Available</div>
+            <div class="helpline-value" data-i18n="contact.hoursVal">24 hours, 7 days a week</div>
+          </div>
+        </div>
+        <div class="helpline-item">
+          <div class="helpline-icon">📍</div>
+          <div>
+            <div class="helpline-label" data-i18n="contact.address">Address</div>
+            <div class="helpline-value" data-i18n="contact.addressVal">123 Care Street, Chennai, Tamil Nadu</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p data-i18n="footer.text">© 2024 Women Cancer Patient Monitoring System. Made with 💗 for awareness and care.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
